@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALC Furgonetas | Alquiler de furgonetas en Alicante (Mutxamel)</title>
+<meta name="description" content="Alquiler de furgonetas en Alicante con o sin conductor, transporte privado y transporte de motos. Seguro incluido, 7/7, sobre cita previa. Mutxamel.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="hdr" id="top">
+  <div class="wrap hdr-in">
+    <a href="#top" class="brand" aria-label="ALC Furgonetas"><img class="logo-h" src="img/logo-van.png" alt="ALC Furgonetas"></a>
+    <nav class="nav" id="nav">
+      <a href="#prestaciones" data-i18n="nav.services">Nuestras prestaciones</a>
+      <a href="#vehiculos" data-i18n="nav.vehicles">Nuestros vehículos</a>
+      <a href="#galeria" data-i18n="nav.gallery">Galería</a>
+      <a href="#opiniones" data-i18n="nav.reviews">Opiniones</a>
+      <a href="#contacto" data-i18n="nav.contact">Contáctanos</a>
+      <a href="#donde" data-i18n="nav.where">¿Dónde estamos?</a>
+    </nav>
+    <div class="hdr-r">
+      <div class="lang" role="group" aria-label="Idioma">
+        <button data-lang="es" class="on" title="Español"><img src="img/flag-es.svg" alt="" width="18" height="12">ES</button><button data-lang="en" title="English"><img src="img/flag-gb.svg" alt="" width="18" height="12">EN</button><button data-lang="fr" title="Français"><img src="img/flag-fr.svg" alt="" width="18" height="12">FR</button>
+      </div>
+      <a class="btn btn-wa btn-sm" data-wa href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg><span data-i18n="cta.wa">WhatsApp</span></a>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="wrap hero-in">
+    <div class="hero-txt">
+      <p class="kicker"><span data-i18n="hero.kicker">Mutxamel · Alicante · 7/7</span></p>
+      <h1 data-i18n="hero.title">Alquiler de <em>furgonetas</em> en Alicante</h1>
+      <p class="lead" data-i18n="hero.lead">Con o sin conductor, transporte privado de muebles, escombros y material de obra, y transporte de motos. Seguro incluido y atención directa por WhatsApp.</p>
+      <div class="hero-cta">
+        <a class="btn btn-wa btn-lg" data-wa href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg><span data-i18n="cta.waDirect">Escríbenos por WhatsApp</span></a>
+        <a class="btn btn-y btn-promo" data-amovens href="#" target="_blank" rel="noopener"><span class="promo" data-i18n="cta.book"><span class="promo-big">¡Consigue 20 € de descuento!</span><span class="promo-sm">Haz clic aquí y crea tu cuenta: 20 € de descuento en tu primer alquiler</span></span></a>
+      </div>
+      <ul class="chips">
+        <li data-i18n="hero.c1">Seguro incluido</li>
+        <li data-i18n="hero.c2">Disponible 7/7</li>
+        <li data-i18n="hero.c3">Sobre cita previa</li>
+        <li data-i18n="hero.c4">Reserva desde el móvil</li>
+      </ul>
+    </div>
+    <div class="hero-side">
+        <a class="hero-card" data-wa href="#" target="_blank" rel="noopener">
+      <svg class="ic ic-xl"><use href="#i-wa"/></svg>
+      <small data-i18n="hero.card">WhatsApp directo</small>
+      <strong>+34 628 52 70 35</strong>
+    </a>
+      <a class="hero-card hero-g" href="https://share.google/hZ1TmSwBTZ6gWmcJM" target="_blank" rel="noopener" aria-label="Google Maps">
+        <svg class="g-logo" viewBox="0 0 48 48" width="46" height="46"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4 7.1-10 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.100 0 24s.9 7.600 2.600 10.800l7.900-6.100z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.500-5.800c-2.100 1.400-4.800 2.300-8.400 2.300-6.300 0-11.600-4.100-13.500-9.800l-7.900 6.100C6.500 42.600 14.600 48 24 48z"/></svg>
+        <span class="stars">★★★★★</span>
+        <small data-i18n="hero.g">Opiniones en Google</small>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="stripe" aria-hidden="true"></div>
+
+<section id="prestaciones" class="sec">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="srv.eyebrow">Nuestras prestaciones</p>
+    <h2 data-i18n="srv.title">Soluciones de transporte a tu medida</h2>
+    <div class="grid4">
+      <article class="card">
+        <div class="card-ic"><svg><use href="#i-key"/></svg></div>
+        <h3 data-i18n="srv.1.t">Alquiler sin conductor</h3>
+        <p data-i18n="srv.1.p">Alquila la furgoneta y conduce tú. Por horas o por días, con seguro incluido.</p>
+        <a class="link" data-wa-msg="srv1" href="#" target="_blank" rel="noopener" data-i18n="cta.ask">Pedir información →</a>
+      </article>
+      <article class="card">
+        <div class="card-ic"><svg><use href="#i-driver"/></svg></div>
+        <h3 data-i18n="srv.2.t">Alquiler con conductor</h3>
+        <p data-i18n="srv.2.p">Un conductor profesional se ocupa de todo, puerta a puerta. Presupuesto a medida.</p>
+        <a class="link" data-wa-msg="srv2" href="#" target="_blank" rel="noopener" data-i18n="cta.quote">Solicitar presupuesto →</a>
+      </article>
+      <article class="card">
+        <div class="card-ic"><svg><use href="#i-box"/></svg></div>
+        <h3 data-i18n="srv.3.t">Transporte privado</h3>
+        <p data-i18n="srv.3.p">Muebles, escombros, mudanzas, material de obra y mucho más, con conductor y ayuda en la carga y descarga. Presupuesto a medida.</p>
+        <a class="link" data-wa-msg="srv3" href="#" target="_blank" rel="noopener" data-i18n="cta.quote">Solicitar presupuesto →</a>
+      </article>
+      <article class="card">
+        <div class="card-ic"><svg><use href="#i-moto"/></svg></div>
+        <h3 data-i18n="srv.4.t">Transporte de motos</h3>
+        <p data-i18n="srv.4.p">Transporte seguro de motos a cualquier destino de la región, con rampa y sujeción profesional. Presupuesto a medida.</p>
+        <a class="link" data-wa-msg="srv4" href="#" target="_blank" rel="noopener" data-i18n="cta.quote">Solicitar presupuesto →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="vehiculos" class="sec sec-dark">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="veh.eyebrow">Nuestros vehículos</p>
+    <h2 data-i18n="veh.h2">Elige tu furgoneta</h2>
+    <div class="veh-common">
+      <h3 data-i18n="veh.c.title">Para todos nuestros vehículos</h3>
+      <p class="vc-line"><b data-i18n="veh.c.tools">Accesorios</b> <span data-i18n="veh.c.tools2">Se puede alquilar con cintas y rampas de carga de moto, quads y bicicletas, alfombras de protección y carretillas. Solo tienes que avisar si lo necesitas.</span></p>
+      <p class="vc-line"><b data-i18n="veh.c.flex">Flexibilidad</b> <span data-i18n="veh.c.flex2">Flexibilidad sobre las horas y lugares de cita para organizarte lo mejor posible.</span></p>
+      <ul class="vc-feats"><li><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10-5 5V2l5 5L7 17"/></svg><span data-i18n="veh.f.bt">Bluetooth</span></li><li><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a8 8 0 1116 0"/><path d="M12 18l4-6"/></svg><span data-i18n="veh.f.lim">Regulador y limitador de velocidad</span></li><li><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19c3-4 6-6 9-8"/></svg><span data-i18n="veh.f.eco">Modo eco</span></li><li><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4 7l16 10M20 7L4 17"/></svg><span data-i18n="veh.f.clim">Climatización</span></li><li><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><span data-i18n="veh.f.sop">Soportes de cargador y de móvil</span></li></ul>
+    </div>
+    <div class="veh-list">
+      <div class="vl-col">
+        <div class="vl-card">
+          <img src="img/trafic-lateral.jpg" alt="Renault Trafic L1H1">
+          <span class="vl-name">Renault Trafic L1H1</span>
+          <p class="vl-desc" data-i18n="veh.d1">Fácil de manejar, económico, suficiente para muebles pequeños, mudanza pequeña o motos.</p>
+          <ul class="vl-chips"><li data-i18n="veh.k1">Desde 27 € / 2 h</li><li data-i18n="veh.k2">60 € / 24 h</li><li data-i18n="veh.t3">Seguro incluido</li></ul>
+          <button type="button" class="vl-btn" data-vp="p-trafic" aria-expanded="false"><span data-i18n="veh.see">Ver tarifas y reservar</span><i></i></button>
+        </div>
+        <div class="vpanel" id="p-trafic"><div class="vp-in"><div class="vp-body">
+          <div class="vp-gal">
+      <div class="gal">
+        <button class="gal-main" id="galMain" aria-label="Ampliar"><img id="galImg" src="img/trafic-trasera.jpg" alt="Renault Trafic ALC Furgonetas"></button>
+        <div class="thumbs" id="thumbs">
+          <button class=""><img src="img/trafic-castillo.jpg" alt=""></button>
+          <button><img src="img/trafic-lateral.jpg" alt=""></button>
+          <button><img src="img/trafic-puerta.jpg" alt=""></button>
+          <button class="on"><img src="img/trafic-trasera.jpg" alt=""></button>
+        </div>
+      </div>
+          </div>
+          <div class="prices">
+            <div class="price"><span data-i18n="veh.p1">2 horas</span><strong>27 €</strong></div>
+            <div class="price hot"><span data-i18n="veh.p2">24 horas</span><strong>60 €</strong></div>
+            <div class="price"><span data-i18n="veh.p3">48 horas</span><strong>105 €</strong></div>
+          </div>
+          <ul class="ticks">
+            <li data-i18n="veh.t1">Kilómetros incluidos según la duración</li>
+            <li data-i18n="veh.t2">Km extra: 0,16 €</li>
+            <li data-i18n="veh.t3">Seguro incluido</li>
+            <li data-i18n="veh.t4">Suplemento para salir de España: 5 € / día</li>
+          </ul>
+        <div class="hero-cta">
+            <a class="btn btn-y btn-promo" data-amovens href="#" target="_blank" rel="noopener"><span class="promo" data-i18n="cta.book"><span class="promo-big">¡Consigue 20 € de descuento!</span><span class="promo-sm">Haz clic aquí y crea tu cuenta: 20 € de descuento en tu primer alquiler</span></span></a>
+            <a class="btn btn-wa btn-lg" data-wa-msg="veh" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg><span data-i18n="cta.waShort">WhatsApp</span></a>
+          </div>
+
+    <div class="reserve">
+      <h3 data-i18n="res.title">Reserva aquí tu furgoneta Trafic L1H1</h3>
+      <div class="reserve-btns">
+        <a class="btn btn-y btn-lg" data-trafic="0" href="#" target="_blank" rel="noopener"><span data-i18n="res.b1">Reservar Trafic L1H1 · nº 1</span></a>
+        <a class="btn btn-y btn-lg" data-trafic="1" href="#" target="_blank" rel="noopener"><span data-i18n="res.b2">Reservar Trafic L1H1 · nº 2</span></a>
+      </div>
+      <p data-i18n="res.note">Tenemos 2 Renault Trafic idénticas. Elige la que esté libre en tus fechas.</p>
+    </div>
+
+
+          <h3 class="sub" id="tarifas" data-i18n="tar.title">Tarifas alquiler sin conductor · Renault Trafic L1H1</h3>
+    <p class="tar-note" data-i18n="tar.note">Precios sin la reducción de 20 € de tu primer alquiler. Seguro incluido. Km extra: 0,16 €.</p>
+    <div class="tabs" role="tablist">
+      <button class="on" data-tab="h" data-i18n="tar.h">Por horas</button>
+      <button data-tab="d" data-i18n="tar.d">Por días</button>
+      <button data-tab="f" data-i18n="tar.f">Fianza</button>
+    </div>
+    <div class="tab-panel" id="tab-h"></div>
+    <div class="tab-panel" id="tab-d" hidden></div>
+    <div class="tab-panel" id="tab-f" hidden></div>
+    <p class="tar-note" data-i18n="tar.out">Suplemento para salir de España: 5 € / día.</p>
+
+        </div></div></div>
+      </div>
+      <div class="vl-col">
+        <div class="vl-card">
+          <img src="img/g06-palmeras.jpg" alt="Opel Movano L2H2">
+          <span class="vl-name">Opel Movano L2H2</span>
+          <p class="vl-desc" data-i18n="veh.d2">Furgo grande para tu mudanza y muebles grandes. Más comodidad para cargar, caja amplia.</p>
+          <ul class="vl-chips"><li data-i18n="veh.k3">Caja amplia</li><li data-i18n="veh.t3">Seguro incluido</li><li data-i18n="veh.k4">Tarifas por WhatsApp</li></ul>
+          <button type="button" class="vl-btn" data-vp="p-movano" aria-expanded="false"><span data-i18n="veh.see2">Ver fotos y reservar</span><i></i></button>
+        </div>
+        <div class="vpanel" id="p-movano"><div class="vp-in"><div class="vp-body" id="movano">
+          <div class="vp-gal">
+        <div class="gal mov-gal">
+          <button type="button" class="gal-main" id="movImg" aria-label="Ampliar"><img id="movMainImg" src="img/g06-palmeras.jpg" alt="Opel Movano L2H2"></button>
+          <div class="thumbs" id="movThumbs">
+            <button class="on"><img loading="lazy" src="img/g06-palmeras.jpg" alt=""></button>
+            <button><img loading="lazy" src="img/g12-dos-furgos.jpg" alt=""></button>
+            <button><img loading="lazy" src="img/g13-motos.jpg" alt=""></button>
+            <button><img loading="lazy" src="img/g16-parking.jpg" alt=""></button>
+          </div>
+        </div>
+          </div>
+          <p class="tar-note" data-i18n="mov.price">Tarifas: consúltanos por WhatsApp.</p>
+          <div class="hero-cta">
+            <a class="btn btn-y btn-lg" data-movano href="#" target="_blank" rel="noopener" hidden><span data-i18n="mov.book">Reservar Opel Movano L2H2</span></a>
+            <a class="btn btn-wa btn-lg" data-wa-msg="mov" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg><span data-i18n="cta.waShort">WhatsApp</span></a>
+          </div>
+        </div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="galeria" class="sec">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="gal.eyebrow">Galería</p>
+    <h2 data-i18n="gal.title">Nuestras furgonetas en acción</h2>
+    <div class="masonry" id="gallery">
+      <button type="button"><img loading="lazy" src="img/g01-poster.jpg" alt=""></button>
+      <button type="button"><img loading="lazy" src="img/g02-brico.jpg" alt=""></button>
+      <button type="button"><img loading="lazy" src="img/g03-chaise.jpg" alt=""></button>
+      <button type="button"><img loading="lazy" src="img/g04-lateral.jpg" alt=""></button>
+      <button type="button"><img loading="lazy" src="img/g05-cabine.jpg" alt=""></button>
+      <button type="button"><img loading="lazy" src="img/g06-palmeras.jpg" alt=""></button>
+      <button type="button"><img loading="lazy" src="img/g07-trasera.jpg" alt=""></button>
+      <button type="button"><img loading="lazy" src="img/g08-puertas.jpg" alt=""></button>
+      <button type="button"><img loading="lazy" src="img/g09-rampa-moto.jpg" alt=""></button>
+      <button type="button"><img loading="lazy" src="img/g10-obramat.jpg" alt=""></button>
+      <button type="button"><img loading="lazy" src="img/g11-rampa-scooter.jpg" alt=""></button>
+      <button type="button"><img loading="lazy" src="img/g12-dos-furgos.jpg" alt=""></button>
+      <button type="button"><img loading="lazy" src="img/g13-motos.jpg" alt=""></button>
+      <button type="button"><img loading="lazy" src="img/g14-monte.jpg" alt=""></button>
+      <button type="button"><img loading="lazy" src="img/g15-interior.jpg" alt=""></button>
+      <button type="button"><img loading="lazy" src="img/g16-parking.jpg" alt=""></button>
+      <button type="button"><img loading="lazy" src="img/mudanza1.jpg" alt=""></button>
+      <button type="button"><img loading="lazy" src="img/mudanza2.jpg" alt=""></button>
+      <button type="button"><img loading="lazy" src="img/moto-furgoneta.jpg" alt=""></button>
+      <button type="button"><img loading="lazy" src="img/moto-rampa1.jpg" alt=""></button>
+      <button type="button"><img loading="lazy" src="img/moto-rampa2.jpg" alt=""></button>
+    </div>
+  </div>
+</section>
+
+<section id="opiniones" class="sec sec-dark">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="rev.eyebrow">Opiniones</p>
+    <h2 data-i18n="rev.title">Lo que dicen nuestros clientes</h2>
+    <p class="score"><span class="stars">★★★★★</span> <b>5/5</b> · <span data-i18n="rev.count">29 opiniones de clientes</span></p>
+    <p class="score"><a class="gmaps" href="https://share.google/hZ1TmSwBTZ6gWmcJM" target="_blank" rel="noopener"><span class="stars">★★★★★</span> <b>5,0</b> · <span data-i18n="rev.g">19 opiniones en Google</span> · <span data-i18n="rev.gl">Ver en Google Maps</span></a></p>
+    <div class="reviews" id="reviews"></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="how.eyebrow">Cómo reservar</p>
+    <h2 data-i18n="how.title">Fácil, rápido y desde el móvil</h2>
+    <ol class="steps">
+      <li><b>1</b><h3 data-i18n="how.1.t">Escríbenos o reserva</h3><p data-i18n="how.1.p">Por WhatsApp o directamente en la app Amovens.</p></li>
+      <li><b>2</b><h3 data-i18n="how.2.t">Confirma la cita</h3><p data-i18n="how.2.p">Trabajamos sobre cita previa: acordamos día y hora de entrega.</p></li>
+      <li><b>3</b><h3 data-i18n="how.3.t">Recoge y a rodar</h3><p data-i18n="how.3.p">Recoges la furgoneta en la zona de Río Park (Mutxamel), con seguro incluido.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="contacto" class="sec sec-y">
+  <div class="wrap contact">
+    <div>
+      <p class="eyebrow" data-i18n="ct.eyebrow">Contáctanos</p>
+      <h2 data-i18n="ct.title">Respuesta rápida por WhatsApp y teléfono</h2>
+      <p class="lead" data-i18n="ct.lead">Cuéntanos qué necesitas y adaptamos el servicio a ti.</p>
+      <div class="ct-list">
+        <a data-wa href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg><span>WhatsApp<br><b>+34 628 52 70 35</b></span></a>
+        <a href="tel:+34628527035"><svg class="ic"><use href="#i-phone"/></svg><span data-i18n-html="ct.phone">Teléfono<br><b>+34 628 52 70 35</b></span></a>
+        <a href="mailto:alctransporte2025@gmail.com"><svg class="ic"><use href="#i-mail"/></svg><span>Email<br><b>alctransporte2025@gmail.com</b></span></a>
+      </div>
+      <div class="social" id="social"></div>
+    </div>
+    <form class="form" id="form">
+      <h3 data-i18n="form.title">Pide tu presupuesto</h3>
+      <label><span data-i18n="form.name">Nombre</span><input name="name" required></label>
+      <label><span data-i18n="form.service">Servicio</span>
+        <select name="service">
+          <option value="1" data-i18n="srv.1.t">Alquiler sin conductor</option>
+          <option value="2" data-i18n="srv.2.t">Alquiler con conductor</option>
+          <option value="3" data-i18n="srv.3.t">Transporte privado</option>
+          <option value="4" data-i18n="srv.4.t">Transporte de motos</option>
+        </select></label>
+      <label><span data-i18n="form.date">Fecha y duración</span><input name="date" placeholder="" data-i18n-ph="form.dateph"></label>
+      <label><span data-i18n="form.msg">Mensaje (opcional)</span><textarea name="msg" rows="3"></textarea></label>
+      <button class="btn btn-wa btn-lg" type="submit"><svg class="ic"><use href="#i-wa"/></svg><span data-i18n="form.send">Enviar por WhatsApp</span></button>
+    </form>
+  </div>
+</section>
+
+<section id="donde" class="sec sec-dark">
+  <div class="wrap where">
+    <div>
+      <p class="eyebrow" data-i18n="wh.eyebrow">¿Dónde estamos?</p>
+      <h2 data-i18n="wh.title">Zona Río Park, Mutxamel</h2>
+      <p class="lead" data-i18n="wh.lead">Estamos en la zona de Río Park (Mutxamel), a pocos minutos de Alicante, San Juan y El Campello. Entrega y recogida en la zona.</p>
+      <div class="appt">
+        <svg class="ic ic-lg"><use href="#i-cal"/></svg>
+        <div><b data-i18n="wh.appt">Atención sobre cita previa</b><p data-i18n="wh.apptp">No tenemos local abierto al público. Escríbenos por WhatsApp y concretamos día y hora, 7 días a la semana.</p></div>
+      </div>
+      <a class="btn btn-wa btn-lg" data-wa-msg="cita" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg><span data-i18n="wh.btn">Pedir cita por WhatsApp</span></a>
+    </div>
+    <div class="map" id="map" role="img" aria-label="Mapa: zona Río Park, Mutxamel, Alicante"></div>
+  </div>
+</section>
+
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <div><a href="#top" class="brand" aria-label="ALC Furgonetas"><img class="logo-f" src="img/logo.png" alt="ALC Furgonetas 628 527 035"></a>
+      <p data-i18n="ftr.tag">Alquiler de furgonetas en Mutxamel, Alicante.</p></div>
+    <div class="ftr-links"><a href="https://share.google/hZ1TmSwBTZ6gWmcJM" target="_blank" rel="noopener">★ Google Maps</a><a href="#prestaciones" data-i18n="nav.services">Nuestras prestaciones</a><a href="#vehiculos" data-i18n="nav.vehicles">Nuestros vehículos</a><a href="#galeria" data-i18n="nav.gallery">Galería</a><a href="#opiniones" data-i18n="nav.reviews">Opiniones</a><a href="#contacto" data-i18n="nav.contact">Contáctanos</a><a href="#donde" data-i18n="nav.where">¿Dónde estamos?</a></div>
+    <p class="copy">© 2026 ALC Furgonetas</p>
+  </div>
+</footer>
+
+<a class="fab" data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ic"><use href="#i-wa"/></svg></a>
+
+<div class="lb" id="lb"><button class="lb-nav lb-prev" id="lbPrev" aria-label="Anterior">‹</button><img id="lbImg" alt=""><button class="lb-nav lb-next" id="lbNext" aria-label="Siguiente">›</button></div>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.5.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.3Z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7.2L4.5 7v.1L12 12.4 19.5 7.1V7L12 12.2Z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><path fill="currentColor" d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3Zm-2 7v10h14V9Zm2 2h4v4H7Z"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><path fill="currentColor" d="M14 3a6 6 0 0 0-5.7 7.9L2 17.2V22h4.8v-2.5h2.5V17h2.5l1.3-1.3A6 6 0 1 0 14 3Zm2 3.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Z"/></symbol>
+  <symbol id="i-driver" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 11c4.4 0 8 2 8 4.5V21H4v-3.5C4 15 7.600 13 12 13Z"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2 9 4.5v11L12 22l-9-4.500v-11Zm0 2.200L6.200 7.100 12 10l5.800-2.900ZM5 8.700v7.600l6 3V11.700Zm14 0-6 3v7.600l6-3Z"/></symbol>
+  <symbol id="i-moto" viewBox="0 0 24 24"><path fill="currentColor" d="M5 11a4 4 0 1 0 3.900 5H12l3.500-6H17l1 1.500a4 4 0 1 0 1.700-.9L18.300 8H14v2h-1.600L10 13.500H8.900A4 4 0 0 0 5 11Zm0 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm14 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><path fill="currentColor" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3Zm5 3.500a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9Zm0 2a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5Zm5.200-3.200a1.100 1.100 0 1 1 0 2.200 1.100 1.100 0 0 1 0-2.200Z"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M13.500 22v-8.500h2.800l.5-3.300h-3.300V8.100c0-1 .4-1.700 1.800-1.700h1.600V3.500A20 20 0 0 0 14.700 3.300c-2.600 0-4.300 1.600-4.300 4.400v2.500H7.600v3.300h2.800V22Z"/></symbol>
+  <symbol id="i-tt" viewBox="0 0 24 24"><path fill="currentColor" d="M16.500 2h-3v13a2.500 2.500 0 1 1-2.500-2.500c.3 0 .5 0 .8.100V9.500A5.500 5.500 0 1 0 16.500 15V8.600a7 7 0 0 0 4 1.300V6.800a4 4 0 0 1-4-3.800Z"/></symbol>
+</svg>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
